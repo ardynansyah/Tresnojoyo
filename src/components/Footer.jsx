@@ -20,7 +20,7 @@ export default function Footer() {
               {lapakInfo.tagline}
             </p>
             <p className="text-sm text-neutral-300 max-w-lg leading-relaxed">
-              {lapakInfo.alamatLengkap} ({lapakInfo.namaPemilik} — <span className="tabular-nums font-semibold text-white">{lapakInfo.nomorTampil}</span>)
+              {lapakInfo.alamatLengkap} ({lapakInfo.namaPemilik} — WhatsApp <span className="tabular-nums font-semibold text-white">{lapakInfo.nomorTampil}</span>)
             </p>
           </div>
 

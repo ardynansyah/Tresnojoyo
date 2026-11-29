@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { lapakInfo, getWaLink, getTelLink } from '../data/lapakData'
+import { motion, useReducedMotion } from 'motion/react'
+import { lapakInfo, getWaLink } from '../data/lapakData'
+import AnimatedHeading from './AnimatedHeading'
 
 export default function LokasiKontak() {
   const [sudahSalin, setSudahSalin] = useState(false)
   const salinTimerRef = useRef(null)
+  const shouldReduceMotion = useReducedMotion()
 
   useEffect(() => {
     return () => {
@@ -14,7 +17,7 @@ export default function LokasiKontak() {
   }, [])
 
   const handleSalinPatokan = async () => {
-    const teksSalin = `${lapakInfo.namaLapak} (${lapakInfo.namaPemilik})\nAlamat: ${lapakInfo.alamatLengkap}\nPatokan: ${lapakInfo.patokanLokasi}\nKontak: ${lapakInfo.nomorTampil}`
+    const teksSalin = `${lapakInfo.namaLapak} (${lapakInfo.namaPemilik})\nAlamat: ${lapakInfo.alamatLengkap}\nPatokan: ${lapakInfo.patokanLokasi}\nWhatsApp: ${lapakInfo.nomorTampil}`
 
     if (!navigator?.clipboard?.writeText) return
 
@@ -45,10 +48,12 @@ export default function LokasiKontak() {
                 Lokasi &amp; Pemesanan
               </span>
 
-              {/* Judul Utama (Figtree Extrabold Putih Solid) */}
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-                Kunjungi Langsung Lapak Kami
-              </h2>
+              {/* Judul Utama (Word-by-word reveal GSAP) */}
+              <AnimatedHeading
+                as="h2"
+                text="Kunjungi Langsung Lapak Kami"
+                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
+              />
 
               {/* Detail Alamat, Patokan, dan Jam Operasional */}
               <div className="space-y-5 text-neutral-200 mt-8">
@@ -99,10 +104,10 @@ export default function LokasiKontak() {
                   </p>
                 </div>
 
-                {/* Teks Nomor Kontak Langsung (Angka Tajam & Rapi dengan tabular-nums) */}
+                {/* Teks Nomor WhatsApp Langsung (Angka Tajam & Rapi dengan tabular-nums) */}
                 <div className="pt-2">
                   <p className="text-xs uppercase tracking-wider text-neutral-300 font-medium mb-1">
-                    Nomor Telepon / WhatsApp Langsung
+                    Nomor WhatsApp Langsung
                   </p>
                   <p className="text-lg sm:text-xl font-bold text-white tracking-wide tabular-nums">
                     {lapakInfo.nomorTampil}{' '}
@@ -114,23 +119,30 @@ export default function LokasiKontak() {
               </div>
             </div>
 
-            {/* 2 Tombol CTA Sejajar Tanpa Ikon */}
-            <div className="mt-10 flex flex-wrap gap-4 pt-2">
-              <a
+            {/* Tombol CTA WhatsApp Tanpa Ikon */}
+            <div className="mt-10 pt-2">
+              <motion.a
                 href={getWaLink()}
                 target="_blank"
                 rel="noopener noreferrer"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : {
+                        y: -2,
+                        scale: 1.01,
+                        transition: { type: 'spring', stiffness: 450, damping: 32 },
+                      }
+                }
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                 className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#00AA13] hover:bg-[#009210] text-white font-bold px-7 py-3.5 transition-colors shadow-sm text-center"
               >
                 Chat WhatsApp
-              </a>
-
-              <a
-                href={getTelLink()}
-                className="min-h-[48px] inline-flex items-center justify-center rounded-full border border-white/45 bg-white/10 hover:border-white hover:bg-white/20 text-white font-semibold px-7 py-3.5 transition-all text-center"
-              >
-                Telepon Langsung
-              </a>
+              </motion.a>
             </div>
           </div>
 

@@ -7,22 +7,20 @@ export const lapakInfo = {
   namaLapak: "Tresnojoyo",
   tagline: "Supplier & Agen Grosir Semangka Segar — Pasar Induk Kramat Jati",
   namaPemilik: "Bapak Sutrisno",
-  nomorTelepon: "+6281290000208",
   nomorWhatsApp: "6281290000208",
   nomorTampil: "0812-9000-0208",
   pesanWaDefault: "Halo Pak, saya dapat info lapaknya dari website. Mau tanya stok & harga semangka hari ini.",
   alamatLengkap: "Los Buah Semangka, Pasar Induk Kramat Jati, Jakarta Timur",
   wilayah: "Pasar Induk Kramat Jati, Jakarta Timur",
-  patokanLokasi: "Masuk area Pasar Induk Kramat Jati menuju deretan los buah semangka. Hubungi Bapak Sutrisno via Telepon/WA sebelum tiba untuk titik bongkar & nomor los.",
-  jamOperasional: "Buka setiap hari, 04.00 – 21.00 WIB (Bongkar muat truk pagi & malam). Konfirmasi via Telepon/WA sebelum jalan untuk kunci stok hari ini.",
+  patokanLokasi: "Masuk area Pasar Induk Kramat Jati menuju deretan los buah semangka. Hubungi Bapak Sutrisno via WhatsApp sebelum tiba untuk titik bongkar & nomor los.",
+  jamOperasional: "Buka setiap hari, 04.00 – 21.00 WIB (Bongkar muat truk pagi & malam). Konfirmasi via WhatsApp sebelum jalan untuk kunci stok hari ini.",
   googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.894348625621!2d106.8687289!3d-6.2776106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3b392a83e09%3A0x6b9d628f32c16130!2sPasar%20Induk%20Kramat%20Jati!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid",
   
   // Tautan langsung ke aplikasi Google Maps untuk navigasi supir / pembeli
   googleMapsDirectUrl: "https://www.google.com/maps/search/?api=1&query=Pasar+Induk+Kramat+Jati",
 
-  // Foto semangka beresolusi tinggi untuk background hero & navbar.
-  // Ganti ke "/images/hero-semangka.jpg" saat dokumentasi foto asli lapak sudah siap.
-  heroImage: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=2000&q=80"
+  // Gambar ilustrasi semangka beresolusi tinggi untuk background hero & navbar.
+  heroImage: "/images/hero-bg.jpeg"
 };
 
 export const varianSemangka = [
@@ -84,7 +82,7 @@ export const daftarPilar = [
     kode: "03",
     judul: "Kunci Stok Sebelum Jalan",
     deskripsi:
-      "Konfirmasi tonase, varian, dan titik bongkar via Telepon/WA sebelum armada meluncur.",
+      "Konfirmasi tonase, varian, dan titik bongkar via WhatsApp sebelum armada meluncur.",
   },
 ];
 
@@ -117,12 +115,4 @@ export const fotoGaleri = [
 export function getWaLink(customMessage) {
   const message = customMessage || lapakInfo.pesanWaDefault;
   return `https://wa.me/${lapakInfo.nomorWhatsApp}?text=${encodeURIComponent(message)}`;
-}
-
-/**
- * Helper untuk membuat tautan panggilan telepon langsung
- * @returns {string} URL protokol tel:
- */
-export function getTelLink() {
-  return `tel:${lapakInfo.nomorTelepon}`;
 }
