@@ -43,7 +43,7 @@ export default function Galeri() {
   const [fotoUtama, ...fotoPendukung] = fotoGaleri
 
   return (
-    <section id="galeri" className="bg-[#F3F8F4] py-16 sm:py-24">
+    <section id="galeri" className="scroll-mt-0 bg-[#F3F8F4] pt-24 md:pt-28 pb-16 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header Section Tanpa Warna Neon */}

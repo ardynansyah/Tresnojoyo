@@ -17,7 +17,7 @@ export default function LokasiKontak() {
   }, [])
 
   const handleSalinPatokan = async () => {
-    const teksSalin = `${lapakInfo.namaLapak} (${lapakInfo.namaPemilik})\nAlamat: ${lapakInfo.alamatLengkap}\nPatokan: ${lapakInfo.patokanLokasi}\nWhatsApp: ${lapakInfo.nomorTampil}`
+    const teksSalin = `${lapakInfo.namaUsaha} (${lapakInfo.namaPemilik})\nAlamat: ${lapakInfo.alamatLengkap}\nPatokan: ${lapakInfo.patokanLokasi}\nJam Operasional: ${lapakInfo.jamOperasional}\nWhatsApp: ${lapakInfo.nomorTampil}`
 
     if (!navigator?.clipboard?.writeText) return
 
@@ -34,7 +34,7 @@ export default function LokasiKontak() {
   }
 
   return (
-    <section id="lokasi" className="bg-white py-16 sm:py-24">
+    <section id="lokasi" className="scroll-mt-0 bg-white pt-24 md:pt-28 pb-16 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Kontainer Utama Sudut Melengkung Besar (bg-emerald-950) */}
@@ -59,9 +59,12 @@ export default function LokasiKontak() {
               <div className="space-y-5 text-neutral-200 mt-8">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-neutral-300 font-medium mb-1">
-                    Alamat Lengkap
+                    Lapak &amp; Alamat Lengkap
                   </p>
-                  <p className="text-base sm:text-lg text-white font-medium leading-relaxed">
+                  <p className="text-base sm:text-lg text-white font-semibold leading-snug">
+                    {lapakInfo.namaUsaha}
+                  </p>
+                  <p className="text-sm sm:text-base text-neutral-200 leading-relaxed mt-0.5">
                     {lapakInfo.alamatLengkap}
                   </p>
                 </div>
@@ -99,8 +102,9 @@ export default function LokasiKontak() {
                   <p className="text-xs uppercase tracking-wider text-neutral-300 font-medium mb-1">
                     Jam Operasional
                   </p>
-                  <p className="text-sm sm:text-base text-neutral-200 leading-relaxed">
-                    {lapakInfo.jamOperasional}
+                  <p className="inline-flex items-center gap-2.5 text-base sm:text-lg text-white font-semibold leading-relaxed">
+                    <span className="w-2 h-2 rounded-full bg-[#00AA13] shrink-0" aria-hidden="true" />
+                    <span>{lapakInfo.jamOperasional}</span>
                   </p>
                 </div>
 

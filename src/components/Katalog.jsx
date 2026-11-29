@@ -6,7 +6,7 @@ export default function Katalog() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section id="katalog" className="bg-white py-16 sm:py-24">
+    <section id="katalog" className="scroll-mt-0 bg-white pt-24 md:pt-28 pb-16 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header Section Rata Kiri Tegas Tanpa Warna Neon */}

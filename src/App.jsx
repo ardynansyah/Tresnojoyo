@@ -29,7 +29,7 @@ export default function App() {
     const lenis = new Lenis({
       lerp: 0.1,
       smoothWheel: true,
-      anchors: true,
+      anchors: { offset: 0 },
     })
 
     const onLenisScroll = () => {
@@ -89,6 +89,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F3F8F4] text-neutral-950 font-sans selection:bg-[#E11D48] selection:text-white pb-24 md:pb-0 overflow-x-clip">
+        {/* Pinned Navbar di top-level (di luar wrapper parallax ber-transform) */}
+        <Navbar />
+
         {/* Wrapper Atas: Latar Ilustrasi Semangka dengan Parallax Halus & Overlay Tipis */}
         <div
           ref={heroWrapperRef}
@@ -102,12 +105,11 @@ export default function App() {
             style={{ backgroundImage: `url(${lapakInfo.heroImage})` }}
           />
 
-          {/* Overlay tipis: menjaga ketajaman ilustrasi kiri-kanan sekaligus kontras teks Navbar & Hero */}
+          {/* Overlay tipis: menjaga ketajaman ilustrasi kiri-kanan sekaligus kontras teks Hero */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#102A1E]/65 via-[#102A1E]/10 to-[#102A1E]/35 pointer-events-none" />
 
-          {/* Konten Atas: Navbar Transparan & Hero */}
+          {/* Konten Hero */}
           <div className="relative z-10 flex flex-col">
-            <Navbar />
             <Hero />
           </div>
         </div>

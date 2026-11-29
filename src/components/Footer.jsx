@@ -1,4 +1,4 @@
-import { lapakInfo } from '../data/lapakData'
+import { lapakInfo, getWaLink } from '../data/lapakData'
 
 const tahunSekarang = new Date().getFullYear()
 
@@ -16,11 +16,22 @@ export default function Footer() {
               </span>
               <span className="w-2.5 h-2.5 rounded-full bg-[#E11D48] inline-block"></span>
             </div>
-            <p className="text-sm font-medium text-neutral-300">
-              {lapakInfo.tagline}
+            <p className="text-sm font-medium text-neutral-200">
+              {lapakInfo.namaUsaha}
             </p>
-            <p className="text-sm text-neutral-300 max-w-lg leading-relaxed">
-              {lapakInfo.alamatLengkap} ({lapakInfo.namaPemilik} — WhatsApp <span className="tabular-nums font-semibold text-white">{lapakInfo.nomorTampil}</span>)
+            <p className="text-sm text-neutral-300 max-w-xl leading-relaxed">
+              {lapakInfo.alamatLengkap} • <span className="font-semibold text-white">{lapakInfo.jamOperasional}</span>
+              <span className="block mt-1">
+                <span className="whitespace-nowrap">{lapakInfo.namaPemilik}</span> — WhatsApp{' '}
+                <a
+                  href={getWaLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tabular-nums font-semibold text-white hover:underline whitespace-nowrap"
+                >
+                  {lapakInfo.nomorTampil}
+                </a>
+              </span>
             </p>
           </div>
 

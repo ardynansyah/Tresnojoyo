@@ -6,7 +6,7 @@ export default function Hero() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section id="hero" className="text-white pt-12 pb-36 sm:pt-20 sm:pb-44 relative">
+    <section id="hero" className="text-white pt-24 md:pt-28 pb-36 sm:pb-44 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
         {/* Headline Utama (Word-by-word reveal GSAP saat mount) */}
@@ -27,12 +27,22 @@ export default function Hero() {
           Pasokan semangka partai truk dan eceran di Pasar Induk Kramat Jati. Langsung dari petani, sortir ketuk di tempat, dan timbang akurat untuk pedagang buah, katering, hingga warung jus.
         </motion.p>
 
+        {/* Info Singkat Lokasi & Jam Operasional */}
+        <motion.p
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-4 text-xs sm:text-sm font-semibold tracking-wide text-white/95"
+        >
+          Los D No. 194 • Buka 24 Jam Nonstop
+        </motion.p>
+
         {/* CTA Utama (Pill Bulat Penuh Tanpa Ikon) */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 flex justify-center"
+          transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-7 flex justify-center"
         >
           <motion.a
             href={getWaLink()}

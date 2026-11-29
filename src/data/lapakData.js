@@ -1,21 +1,22 @@
 /**
  * Data Terpusat Lapak Semangka "Tresnojoyo"
- * Lokasi: Pasar Induk Kramat Jati, Jakarta Timur
+ * Lokasi: Los D No. 194, Pasar Induk Kramat Jati, Jakarta Timur
  */
 
 export const lapakInfo = {
   namaLapak: "Tresnojoyo",
-  tagline: "Supplier & Agen Grosir Semangka Segar — Pasar Induk Kramat Jati",
+  namaUsaha: "Lapak Tresnojoyo (Grosir & Eceran Buah Semangka)",
+  tagline: "Lapak Tresnojoyo (Grosir & Eceran Buah Semangka) — Pasar Induk Kramat Jati",
   namaPemilik: "Bapak Sutrisno",
   nomorWhatsApp: "6281290000208",
   nomorTampil: "0812-9000-0208",
   pesanWaDefault: "Halo Pak, saya dapat info lapaknya dari website. Mau tanya stok & harga semangka hari ini.",
-  alamatLengkap: "Los Buah Semangka, Pasar Induk Kramat Jati, Jakarta Timur",
+  alamatLengkap: "Los D No. 194, Pasar Induk Kramat Jati, Jakarta Timur",
   wilayah: "Pasar Induk Kramat Jati, Jakarta Timur",
-  patokanLokasi: "Masuk area Pasar Induk Kramat Jati menuju deretan los buah semangka. Hubungi Bapak Sutrisno via WhatsApp sebelum tiba untuk titik bongkar & nomor los.",
-  jamOperasional: "Buka setiap hari, 04.00 – 21.00 WIB (Bongkar muat truk pagi & malam). Konfirmasi via WhatsApp sebelum jalan untuk kunci stok hari ini.",
+  patokanLokasi: "Dekat Parkiran Bulldozer (Dozer), Los D No. 194 — Pasar Induk Kramat Jati",
+  jamOperasional: "Buka 24 Jam Nonstop (Setiap Hari)",
   googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.894348625621!2d106.8687289!3d-6.2776106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3b392a83e09%3A0x6b9d628f32c16130!2sPasar%20Induk%20Kramat%20Jati!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid",
-  
+
   // Tautan langsung ke aplikasi Google Maps untuk navigasi supir / pembeli
   googleMapsDirectUrl: "https://www.google.com/maps/search/?api=1&query=Pasar+Induk+Kramat+Jati",
 
@@ -27,38 +28,38 @@ export const varianSemangka = [
   {
     id: "merah-non-biji",
     nama: "Semangka Merah Non-Biji",
-    spesifikasi: "Grade A / Super (Bobot 6 – 10+ kg/butir)",
-    deskripsi: "Daging merah penuh, manis merata, dan tanpa biji. Tahan angkut untuk stok toko buah, potong buah hotel/katering, dan gerai jus.",
+    spesifikasi: "Grade A / Super (Bobot 6 – 10+\u00A0kg/butir)",
+    deskripsi: "Daging merah pekat, manis segar, dan tanpa biji. Tahan angkut, cocok untuk pedagang buah, katering, dan warung jus.",
     kecocokanUsaha: [
-      "Toko Buah & Swalayan",
+      "Pedagang Buah & Swalayan",
       "Katering & Hotel",
-      "Gerai Jus & Buah Potong"
+      "Warung Jus & Buah Potong"
     ],
     gambar: "/images/varian-merah-non-biji.svg"
   },
   {
-    id: "inul-lonjong",
-    nama: "Semangka Inul / Lonjong",
-    spesifikasi: "Grade A & B (Bobot 2.5 – 5 kg/butir)",
-    deskripsi: "Kulit tipis gelap, manis pekat, dan ukuran ringkas 2.5 – 5 kg. Cepat laku untuk kios buah eceran, pedagang keliling, dan rumah makan.",
-    kecocokanUsaha: [
-      "Kios Buah Eceran",
-      "Pedagang Buah Keliling",
-      "Rumah Makan & Warung Jus"
-    ],
-    gambar: "/images/varian-inul.svg"
-  },
-  {
-    id: "semangka-kuning",
-    nama: "Semangka Kuning",
-    spesifikasi: "Grade Super (Bobot 4 – 8 kg/butir)",
-    deskripsi: "Daging kuning cerah dengan rasa manis ringan dan banyak air. Banyak dicari penjual sop buah, es campur, dan display buah potong.",
+    id: "kuning-non-biji",
+    nama: "Semangka Kuning Non-Biji",
+    spesifikasi: "Grade Super (Bobot 4 – 8\u00A0kg/butir)",
+    deskripsi: "Daging kuning cerah dengan rasa manis renyah, segar berair, dan tanpa biji. Banyak dicari penjual sop buah, katering, dan display buah potong.",
     kecocokanUsaha: [
       "Penjual Sop Buah & Es Campur",
       "Katering & Paket Buah",
       "Toko Buah & Kafe"
     ],
     gambar: "/images/varian-kuning.svg"
+  },
+  {
+    id: "baby-black-inul",
+    nama: "Semangka Baby Black / Inul",
+    spesifikasi: "Grade A & B (Bobot 2.5 – 5\u00A0kg/butir)",
+    deskripsi: "Bentuk lonjong dengan kulit hijau gelap/hitam mengilap, daging merah padat dan manis, serta ukuran praktis untuk kios eceran dan pedagang keliling.",
+    kecocokanUsaha: [
+      "Kios Buah Eceran",
+      "Pedagang Buah Keliling",
+      "Rumah Makan & Warung Jus"
+    ],
+    gambar: "/images/varian-inul.svg"
   }
 ];
 
