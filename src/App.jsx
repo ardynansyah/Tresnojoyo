@@ -88,7 +88,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F3F8F4] text-neutral-950 font-sans selection:bg-[#E11D48] selection:text-white pb-24 md:pb-0 overflow-x-clip">
+      <div className="min-h-screen bg-[#F3F8F4] text-neutral-950 font-sans selection:bg-[#E11D48] selection:text-white overflow-x-clip">
         {/* Pinned Navbar di top-level (di luar wrapper parallax ber-transform) */}
         <Navbar />
 

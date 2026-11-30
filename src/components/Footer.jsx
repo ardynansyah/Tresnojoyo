@@ -4,7 +4,7 @@ const tahunSekarang = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className="bg-emerald-950 text-neutral-300 border-t border-white/10 py-12">
+    <footer className="bg-emerald-950 text-neutral-300 border-t border-white/10 pt-12 pb-20 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start justify-between">
           
@@ -20,7 +20,10 @@ export default function Footer() {
               {lapakInfo.namaUsaha}
             </p>
             <p className="text-sm text-neutral-300 max-w-xl leading-relaxed">
-              {lapakInfo.alamatLengkap} • <span className="font-semibold text-white">{lapakInfo.jamOperasional}</span>
+              {lapakInfo.alamatLengkap}
+              <span className="block mt-1 font-semibold text-white">
+                {lapakInfo.jamOperasional}
+              </span>
               <span className="block mt-1">
                 <span className="whitespace-nowrap">{lapakInfo.namaPemilik}</span> — WhatsApp{' '}
                 <a
