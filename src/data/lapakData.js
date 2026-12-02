@@ -65,22 +65,19 @@ export const varianSemangka = [
 
 export const daftarPilar = [
   {
-    id: "harga-tangan-pertama",
-    kode: "01",
-    judul: "Harga Tangan Pertama",
+    id: "harga-grosir-bersaing",
+    judul: "Harga Grosir Bersaing",
     deskripsi:
       "Pasokan langsung dari jaringan petani sentra daerah ke lapak Kramat Jati tanpa perantara.",
   },
   {
     id: "sortir-matang-pohon",
-    kode: "02",
     judul: "Sortir Ketuk & Timbang Ulang",
     deskripsi:
       "Seleksi kematangan buah, cek kondisi kulit, dan timbang akurat sesuai grade pesanan.",
   },
   {
     id: "kunci-stok",
-    kode: "03",
     judul: "Kunci Stok Sebelum Jalan",
     deskripsi:
       "Konfirmasi tonase, varian, dan titik bongkar via WhatsApp sebelum armada meluncur.",
