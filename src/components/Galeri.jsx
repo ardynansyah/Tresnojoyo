@@ -15,17 +15,14 @@ function GaleriItem({ foto, aspectClass, index }) {
         delay: index * 0.12,
         ease: [0.22, 1, 0.36, 1],
       }}
-      whileHover={shouldReduceMotion ? undefined : 'hovered'}
-      className="flex flex-col"
+      className="flex flex-col group"
     >
       {/* Bingkai Foto Bersih Tanpa Overlay Teks */}
       <div className={`${aspectClass} w-full overflow-hidden rounded-2xl bg-white shadow-xs border border-emerald-950/5`}>
-        <motion.img
+        <img
           src={foto.src}
-          alt={foto.caption}
-          variants={{ hovered: { scale: 1.03 } }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full object-cover will-change-transform"
+          alt={foto.alt || foto.caption}
+          className={`w-full h-full object-cover ${foto.objectPosition || 'object-center'} transition-transform duration-500 ${shouldReduceMotion ? '' : 'group-hover:scale-[1.03]'} will-change-transform`}
           loading="lazy"
           decoding="async"
         />

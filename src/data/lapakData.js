@@ -87,19 +87,25 @@ export const daftarPilar = [
 export const fotoGaleri = [
   {
     id: "galeri-1",
-    src: "/images/galeri-1.svg",
+    src: "/images/dokumentasi-bongkar-truk.jpg",
+    alt: "Aktivitas bongkar muat pasokan semangka langsung dari armada truk ke keranjang di Lapak Tresnojoyo Pasar Induk Kramat Jati",
+    objectPosition: "object-[50%_40%]",
     caption:
-      "Bongkar muat pasokan tonase semangka segar langsung dari armada truk petani sentra daerah.",
+      "Bongkar muat pasokan semangka partai truk langsung dari petani sentra ke keranjang di Los D No. 194.",
   },
   {
     id: "galeri-2",
-    src: "/images/galeri-2.svg",
+    src: "/images/dokumentasi-sortir-stok.jpg",
+    alt: "Tumpukan stok semangka segar dan proses sortir langsung di Lapak Tresnojoyo",
+    objectPosition: "object-[50%_35%]",
     caption:
-      "Sortir kualitas ketat: seleksi kematangan suara ketuk dan penimbangan bobot akurat sebelum muat.",
+      "Sortir kualitas ketat: seleksi kematangan dan penataan stok segar siap angkut langsung di lapak.",
   },
   {
     id: "galeri-3",
     src: "/images/galeri-3.svg",
+    alt: "Ilustrasi suasana stok melimpah di deretan los buah semangka Pasar Induk Kramat Jati",
+    objectPosition: "object-center",
     caption:
       "Suasana stok melimpah di deretan los buah semangka Pasar Induk Kramat Jati siap angkut.",
   },
