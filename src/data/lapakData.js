@@ -1,6 +1,6 @@
 /**
  * Data Terpusat Lapak Semangka "Tresnojoyo"
- * Lokasi: Los D No. 194, Pasar Induk Kramat Jati, Jakarta Timur
+ * Lokasi: PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor No.KM. 20, Los D No. 194, Jakarta Timur 13540
  */
 
 export const lapakInfo = {
@@ -11,14 +11,19 @@ export const lapakInfo = {
   nomorWhatsApp: "6281290000208",
   nomorTampil: "0812-9000-0208",
   pesanWaDefault: "Halo Pak, saya dapat info lapaknya dari website. Mau tanya stok & harga semangka hari ini.",
-  alamatLengkap: "Los D No. 194, Pasar Induk Kramat Jati, Jakarta Timur",
-  wilayah: "Pasar Induk Kramat Jati, Jakarta Timur",
-  patokanLokasi: "Dekat Parkiran Bulldozer (Dozer), Los D No. 194 — Pasar Induk Kramat Jati",
+  alamatLengkap:
+    "PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor No.KM. 20, Los D No. 194, Kramat Jati, Kec. Kramat Jati, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13540",
+  wilayah: "Kramat Jati, Kota Jakarta Timur, DKI Jakarta 13540",
+  patokanLokasi: "Dekat Parkiran Bulldozer (Dozer)",
   jamOperasional: "Buka 24 Jam Nonstop (Setiap Hari)",
-  googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.894348625621!2d106.8687289!3d-6.2776106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3b392a83e09%3A0x6b9d628f32c16130!2sPasar%20Induk%20Kramat%20Jati!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid",
+  mapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+    "PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor KM 20, Jakarta Timur 13540"
+  )}&t=&z=17&ie=UTF8&iwloc=&output=embed`,
 
   // Tautan langsung ke aplikasi Google Maps untuk navigasi supir / pembeli
-  googleMapsDirectUrl: "https://www.google.com/maps/search/?api=1&query=Pasar+Induk+Kramat+Jati",
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    "PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor No.KM. 20 Los D No. 194, Kramat Jati, Kec. Kramat Jati, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13540"
+  )}`,
 
   // Gambar ilustrasi semangka beresolusi tinggi untuk background hero & navbar.
   heroImage: "/images/hero-bg.jpeg"
@@ -35,7 +40,7 @@ export const varianSemangka = [
       "Katering & Hotel",
       "Warung Jus & Buah Potong"
     ],
-    gambar: "/images/varian-merah-non-biji.svg"
+    gambar: "/images/semangka-merah-non-biji.jpg"
   },
   {
     id: "kuning-non-biji",
@@ -47,7 +52,7 @@ export const varianSemangka = [
       "Katering & Paket Buah",
       "Toko Buah & Kafe"
     ],
-    gambar: "/images/varian-kuning.svg"
+    gambar: "/images/semangka-kuning-non-biji.jpg"
   },
   {
     id: "baby-black-inul",
@@ -59,7 +64,7 @@ export const varianSemangka = [
       "Pedagang Buah Keliling",
       "Rumah Makan & Warung Jus"
     ],
-    gambar: "/images/varian-inul.svg"
+    gambar: "/images/semangka-baby-black-inul.jpg"
   }
 ];
 
@@ -86,7 +91,39 @@ export const daftarPilar = [
 
 export const fotoGaleri = [
   {
-    id: "galeri-1",
+    id: "galeri-suasana-lapak",
+    src: "/images/galeri-suasana-lapak.jpg",
+    alt: "Suasana luas Lapak Tresnojoyo dengan dua gunungan stok semangka dan timbangan hijau bertanda TJ",
+    objectPosition: "object-[50%_55%]",
+    caption:
+      "Stok harian di lapak lengkap dengan timbangan akurat bertanda TJ untuk partai besar maupun eceran.",
+  },
+  {
+    id: "galeri-papan-lapak",
+    src: "/images/galeri-papan-lapak.jpg",
+    alt: "Papan kayu resmi UD. Tresno Joyo Agen Buah Semangka di Pasar Induk Kramat Jati",
+    objectPosition: "object-[47%_50%]",
+    caption:
+      "Identitas resmi UD. Tresno Joyo di Pasar Induk Kramat Jati, Jakarta Timur.",
+  },
+  {
+    id: "galeri-cek-coak-merah",
+    src: "/images/galeri-cek-coak-merah.jpg",
+    alt: "Uji petik dan cek coak semangka segar berdaging merah pekat langsung di tumpukan lapak",
+    objectPosition: "object-center",
+    caption:
+      "Uji petik & cek coak langsung di tempat untuk memastikan daging merah pekat dan manis.",
+  },
+  {
+    id: "galeri-gunungan-stok",
+    src: "/images/galeri-gunungan-stok.jpg",
+    alt: "Gunungan tumpukan stok semangka segar siap angkut dengan contoh belahan merah di puncak",
+    objectPosition: "object-[50%_14%]",
+    caption:
+      "Tumpukan stok segar siap angkut langsung dari petani sentra daerah.",
+  },
+  {
+    id: "galeri-bongkar-truk",
     src: "/images/dokumentasi-bongkar-truk.jpg",
     alt: "Aktivitas bongkar muat pasokan semangka langsung dari armada truk ke keranjang di Lapak Tresnojoyo Pasar Induk Kramat Jati",
     objectPosition: "object-[50%_40%]",
@@ -94,20 +131,12 @@ export const fotoGaleri = [
       "Bongkar muat pasokan semangka partai truk langsung dari petani sentra ke keranjang di Los D No. 194.",
   },
   {
-    id: "galeri-2",
+    id: "galeri-sortir-stok",
     src: "/images/dokumentasi-sortir-stok.jpg",
     alt: "Tumpukan stok semangka segar dan proses sortir langsung di Lapak Tresnojoyo",
     objectPosition: "object-[50%_35%]",
     caption:
       "Sortir kualitas ketat: seleksi kematangan dan penataan stok segar siap angkut langsung di lapak.",
-  },
-  {
-    id: "galeri-3",
-    src: "/images/galeri-3.svg",
-    alt: "Ilustrasi suasana stok melimpah di deretan los buah semangka Pasar Induk Kramat Jati",
-    objectPosition: "object-center",
-    caption:
-      "Suasana stok melimpah di deretan los buah semangka Pasar Induk Kramat Jati siap angkut.",
   },
 ];
 

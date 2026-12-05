@@ -1,81 +1,86 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
 import { fotoGaleri } from '../data/lapakData'
 import AnimatedHeading from './AnimatedHeading'
 
-function GaleriItem({ foto, aspectClass, index }) {
-  const shouldReduceMotion = useReducedMotion()
-
+function GaleriCard({ foto, frameClass, shouldReduceMotion }) {
   return (
-    <motion.figure
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.55,
-        delay: index * 0.12,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="flex flex-col group"
-    >
-      {/* Bingkai Foto Bersih Tanpa Overlay Teks */}
-      <div className={`${aspectClass} w-full overflow-hidden rounded-2xl bg-white shadow-xs border border-emerald-950/5`}>
+    <figure className="group flex flex-col h-full">
+      <div
+        className={`${frameClass} w-full overflow-hidden rounded-2xl bg-white border border-emerald-950/10`}
+      >
         <img
           src={foto.src}
           alt={foto.alt || foto.caption}
-          className={`w-full h-full object-cover ${foto.objectPosition || 'object-center'} transition-transform duration-500 ${shouldReduceMotion ? '' : 'group-hover:scale-[1.03]'} will-change-transform`}
+          className={`w-full h-full object-cover ${foto.objectPosition || 'object-center'} transition-transform duration-500 will-change-transform ${
+            shouldReduceMotion ? '' : 'group-hover:scale-[1.03]'
+          }`}
           loading="lazy"
           decoding="async"
         />
       </div>
-
-      {/* Caption Faktual di Bawah Foto (Teks Gelap Solid, Tidak Menumpuk Foto) */}
-      <figcaption className="text-sm font-medium text-neutral-800 mt-3 leading-relaxed">
+      <figcaption className="text-sm font-medium text-neutral-800 mt-2.5 leading-relaxed">
         {foto.caption}
       </figcaption>
-    </motion.figure>
+    </figure>
   )
 }
 
 export default function Galeri() {
-  const [fotoUtama, ...fotoPendukung] = fotoGaleri
+  const shouldReduceMotion = useReducedMotion()
+  const [fotoSuasana, fotoPapan, ...fotoGridBawah] = fotoGaleri
 
   return (
-    <section id="galeri" className="scroll-mt-0 bg-[#F3F8F4] pt-24 md:pt-28 pb-16 sm:pb-24">
+    <section id="galeri" className="scroll-mt-0 bg-[#F3F8F4] pt-16 md:pt-20 pb-14 md:pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Header Section Tanpa Warna Neon */}
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-800 mb-2">
+        {/* Header Section Rata Kiri Ringkas & Proporsional */}
+        <div className="max-w-2xl mb-8 md:mb-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-emerald-800 mb-1.5">
             Dokumentasi Operasional Lapak
           </p>
           <AnimatedHeading
             as="h2"
             text="Suasana Lapak & Bongkar Muat Harian"
-            className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-emerald-950 tracking-tight"
+            className="font-display text-3xl sm:text-4xl font-extrabold text-emerald-950 tracking-tight"
           />
-          <p className="mt-3 text-base sm:text-lg text-neutral-700 leading-relaxed">
+          <p className="mt-2 text-base text-neutral-700 leading-relaxed">
             Dokumentasi pasokan harian dan aktivitas bongkar muat langsung di los buah Pasar Induk Kramat Jati, Jakarta Timur.
           </p>
         </div>
 
-        {/* Grid Asimetris: 1 Foto Utama (7 Kolom) + 2 Foto Pendukung (5 Kolom) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
-          {fotoUtama && (
+        {/* Baris 1 Bento Grid (7 + 5 Kolom, Tinggi Foto Sejajar Presisi) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          {fotoSuasana && (
             <div className="md:col-span-7">
-              <GaleriItem foto={fotoUtama} aspectClass="aspect-[4/3]" index={0} />
+              <GaleriCard
+                foto={fotoSuasana}
+                frameClass="aspect-[16/10] md:aspect-auto md:h-[220px] lg:h-[290px] xl:h-[340px]"
+                shouldReduceMotion={shouldReduceMotion}
+              />
             </div>
           )}
 
-          <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-6 sm:gap-8">
-            {fotoPendukung.map((foto, idx) => (
-              <GaleriItem
-                key={foto.id}
-                foto={foto}
-                aspectClass="aspect-[4/3] md:aspect-[16/9]"
-                index={idx + 1}
+          {fotoPapan && (
+            <div className="md:col-span-5">
+              <GaleriCard
+                foto={fotoPapan}
+                frameClass="aspect-[16/10] md:aspect-auto md:h-[220px] lg:h-[290px] xl:h-[340px]"
+                shouldReduceMotion={shouldReduceMotion}
               />
-            ))}
-          </div>
+            </div>
+          )}
+        </div>
+
+        {/* Baris 2 Bento Grid (4 Kartu Simetris Rasio Terkunci 4:3) */}
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          {fotoGridBawah.map((foto) => (
+            <GaleriCard
+              key={foto.id}
+              foto={foto}
+              frameClass="aspect-[4/3]"
+              shouldReduceMotion={shouldReduceMotion}
+            />
+          ))}
         </div>
 
       </div>

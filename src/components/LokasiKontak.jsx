@@ -16,13 +16,11 @@ export default function LokasiKontak() {
     }
   }, [])
 
-  const handleSalinPatokan = async () => {
-    const teksSalin = `${lapakInfo.namaUsaha} (${lapakInfo.namaPemilik})\nAlamat: ${lapakInfo.alamatLengkap}\nPatokan: ${lapakInfo.patokanLokasi}\nJam Operasional: ${lapakInfo.jamOperasional}\nWhatsApp: ${lapakInfo.nomorTampil}`
-
+  const handleSalinAlamat = async () => {
     if (!navigator?.clipboard?.writeText) return
 
     try {
-      await navigator.clipboard.writeText(teksSalin)
+      await navigator.clipboard.writeText(lapakInfo.alamatLengkap)
       setSudahSalin(true)
       if (salinTimerRef.current) {
         clearTimeout(salinTimerRef.current)
@@ -81,7 +79,7 @@ export default function LokasiKontak() {
                 {/* 2 Tombol Utilitas Praktis untuk Supir & Pembeli (Area Sentuh >= 44px) */}
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a
-                    href={lapakInfo.googleMapsDirectUrl}
+                    href={lapakInfo.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 border border-white/35 transition-colors shadow-xs"
@@ -91,10 +89,10 @@ export default function LokasiKontak() {
 
                   <button
                     type="button"
-                    onClick={handleSalinPatokan}
+                    onClick={handleSalinAlamat}
                     className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 border border-white/35 transition-colors cursor-pointer shadow-xs"
                   >
-                    {sudahSalin ? 'Patokan Tersalin ✓' : 'Salin Patokan Lokasi'}
+                    {sudahSalin ? 'Alamat Tersalin' : 'Salin Alamat'}
                   </button>
                 </div>
 
@@ -153,9 +151,9 @@ export default function LokasiKontak() {
           {/* Kolom Kanan: 5 Kolom (Google Maps Embed) */}
           <div className="lg:col-span-5 w-full h-80 lg:h-full min-h-[340px] bg-neutral-800">
             <iframe
-              src={lapakInfo.googleMapsEmbedUrl}
+              src={lapakInfo.mapsEmbedUrl}
               className="w-full h-full min-h-[340px] border-0"
-              title="Peta Lokasi Lapak Grosir Semangka Tresnojoyo di Pasar Induk Kramat Jati"
+              title="Peta Lokasi Lapak Grosir Semangka Tresnojoyo (PV39+WH9 Pasar Induk Kramat Jati)"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
