@@ -153,7 +153,7 @@ export default function LokasiKontak() {
             <iframe
               src={lapakInfo.mapsEmbedUrl}
               className="w-full h-full min-h-[340px] border-0"
-              title="Peta Lokasi Lapak Grosir Semangka Tresnojoyo (PV39+WH9 Pasar Induk Kramat Jati)"
+              title="Peta Lokasi Lapak Grosir Semangka Tresnojoyo (PV39+J7 Kp. Tengah, Pasar Induk Kramat Jati)"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

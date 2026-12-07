@@ -1,6 +1,6 @@
 /**
  * Data Terpusat Lapak Semangka "Tresnojoyo"
- * Lokasi: PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor No.KM. 20, Los D No. 194, Jakarta Timur 13540
+ * Lokasi: Pasar Induk Kramat Jati, Los D. 194, Jl. Raya Bogor No.KM. 20, Jakarta Timur 13540 (PV39+J7 Kp. Tengah)
  */
 
 export const lapakInfo = {
@@ -12,18 +12,16 @@ export const lapakInfo = {
   nomorTampil: "0812-9000-0208",
   pesanWaDefault: "Halo Pak, saya dapat info lapaknya dari website. Mau tanya stok & harga semangka hari ini.",
   alamatLengkap:
-    "PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor No.KM. 20, Los D No. 194, Kramat Jati, Kec. Kramat Jati, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13540",
+    "Pasar Induk Kramat Jati, Los D. 194, Jl. Raya Bogor No.KM. 20, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13540 (Plus Code: PV39+J7 Kp. Tengah)",
   wilayah: "Kramat Jati, Kota Jakarta Timur, DKI Jakarta 13540",
   patokanLokasi: "Dekat Parkiran Bulldozer (Dozer)",
   jamOperasional: "Buka 24 Jam Nonstop (Setiap Hari)",
-  mapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
-    "PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor KM 20, Jakarta Timur 13540"
-  )}&t=&z=17&ie=UTF8&iwloc=&output=embed`,
+  mapsEmbedUrl:
+    "https://maps.google.com/maps?q=-6.295707003470456,106.86825992488934&t=&z=17&ie=UTF8&iwloc=&output=embed",
 
   // Tautan langsung ke aplikasi Google Maps untuk navigasi supir / pembeli
-  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    "PV39+WH9 Pasar Induk Kramat Jati, Jl. Raya Bogor No.KM. 20 Los D No. 194, Kramat Jati, Kec. Kramat Jati, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13540"
-  )}`,
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=-6.295707003470456,106.86825992488934",
 
   // Gambar ilustrasi semangka beresolusi tinggi untuk background hero & navbar.
   heroImage: "/images/hero-bg.jpeg"
