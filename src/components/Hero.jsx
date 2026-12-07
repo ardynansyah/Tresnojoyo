@@ -51,7 +51,7 @@ export default function Hero() {
             whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.01 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-            className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#00AA13] hover:bg-[#009210] text-white font-bold px-8 py-3.5 transition-colors shadow-sm"
+            className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-bold px-8 py-3.5 transition-colors shadow-sm"
           >
             Chat WhatsApp
           </motion.a>

@@ -44,7 +44,7 @@ export default function StickyMobileBar() {
           whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
           transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-          className="fixed right-5 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-40 md:hidden w-14 h-14 rounded-full flex items-center justify-center bg-[#16A34A] hover:bg-[#15803D] shadow-lg shadow-black/25 ring-1 ring-black/5 transition-colors"
+          className="fixed right-5 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-40 md:hidden w-14 h-14 rounded-full flex items-center justify-center bg-[#15803D] hover:bg-[#166534] text-white shadow-lg shadow-black/25 ring-1 ring-black/5 transition-colors"
         >
           <svg
             viewBox="0 0 24 24"

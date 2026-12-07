@@ -76,7 +76,7 @@ export default function Katalog() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 w-full min-h-[44px] inline-flex items-center justify-center rounded-full bg-[#00AA13] hover:bg-[#009210] active:scale-[0.98] text-white text-sm font-bold py-2.5 px-4 text-center transition-[background-color,transform] duration-150"
+                    className="mt-4 w-full min-h-[44px] inline-flex items-center justify-center rounded-full bg-[#15803D] hover:bg-[#166534] active:scale-[0.98] text-white text-sm font-bold py-2.5 px-4 text-center transition-[background-color,transform] duration-150"
                   >
                     Tanya Stok Varian Ini
                   </a>

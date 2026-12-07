@@ -3,6 +3,8 @@
 @theme {
   --font-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-cta: #15803D;
+  --color-cta-hover: #166534;
 }
 
 body {

@@ -19,7 +19,7 @@ function WatermelonIcon() {
       {/* Kulit luar hijau tua */}
       <path
         d="M3.2 9.5C3.2 15.1 7.2 19.5 12 19.5C16.8 19.5 20.8 15.1 20.8 9.5"
-        stroke="#22C55E"
+        stroke="#15803D"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
@@ -205,7 +205,7 @@ export default function Navbar() {
                         aria-hidden="true"
                         className={`w-2 h-2 rounded-full transition-opacity ${
                           isActive
-                            ? 'bg-[#22C55E] opacity-100'
+                            ? 'bg-[#15803D] opacity-100'
                             : 'bg-white/40 opacity-0'
                         }`}
                       />

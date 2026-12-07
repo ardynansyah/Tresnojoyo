@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { Check, Copy, ExternalLink, Lock, MapPin, MessageCircle, Move } from 'lucide-react'
 import { lapakInfo, getWaLink } from '../data/lapakData'
 import AnimatedHeading from './AnimatedHeading'
 
+const ALAMAT_RINGKAS =
+  'Pasar Induk Kramat Jati, Los D. 194, Jl. Raya Bogor KM. 20, Jakarta Timur 13540'
+
+const ALAMAT_SALIN_LENGKAP =
+  'Lapak Tresnojoyo — Pasar Induk Kramat Jati, Los D. 194, Jl. Raya Bogor No.KM. 20, Kota Jakarta Timur, DKI Jakarta 13540 (Plus Code: PV39+J7 Kp. Tengah)'
+
 export default function LokasiKontak() {
   const [sudahSalin, setSudahSalin] = useState(false)
+  const [petaAktifMobile, setPetaAktifMobile] = useState(false)
   const salinTimerRef = useRef(null)
-  const shouldReduceMotion = useReducedMotion()
+  const petaContainerRef = useRef(null)
 
   useEffect(() => {
     return () => {
@@ -16,147 +23,202 @@ export default function LokasiKontak() {
     }
   }, [])
 
+  // Kembalikan guard scroll peta di mobile/tablet saat pengguna mengetuk area luar atau menekan Escape
+  useEffect(() => {
+    if (!petaAktifMobile) return
+
+    const handleOutsidePointer = (event) => {
+      if (petaContainerRef.current && !petaContainerRef.current.contains(event.target)) {
+        setPetaAktifMobile(false)
+      }
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setPetaAktifMobile(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handleOutsidePointer)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsidePointer)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [petaAktifMobile])
+
   const handleSalinAlamat = async () => {
     if (!navigator?.clipboard?.writeText) return
 
     try {
-      await navigator.clipboard.writeText(lapakInfo.alamatLengkap)
+      await navigator.clipboard.writeText(ALAMAT_SALIN_LENGKAP)
       setSudahSalin(true)
       if (salinTimerRef.current) {
         clearTimeout(salinTimerRef.current)
       }
-      salinTimerRef.current = setTimeout(() => setSudahSalin(false), 2000)
+      salinTimerRef.current = setTimeout(() => setSudahSalin(false), 2200)
     } catch {
       // Abaikan jika izin clipboard ditolak browser
     }
   }
 
   return (
-    <section id="lokasi" className="scroll-mt-0 bg-white pt-24 md:pt-28 pb-16 sm:pb-24">
+    <section id="lokasi" className="scroll-mt-24 bg-white py-14 sm:py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Kontainer Utama Sudut Melengkung Besar (bg-emerald-950) */}
-        <div className="bg-emerald-950 text-white rounded-[32px] sm:rounded-[48px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xl shadow-emerald-950/10">
-          
-          {/* Kolom Kiri: 7 Kolom (Informasi, Tombol Utilitas & CTA) */}
-          <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-between">
-            <div>
-              {/* Label Putih Lembut Solid (Tanpa Warna Hijau Neon) */}
-              <span className="text-neutral-300 font-semibold uppercase tracking-widest text-xs mb-2 block">
-                Lokasi &amp; Pemesanan
-              </span>
 
-              {/* Judul Utama (Word-by-word reveal GSAP) */}
-              <AnimatedHeading
-                as="h2"
-                text="Kunjungi Langsung Lapak Kami"
-                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
-              />
+        {/* Asymmetric Grid 5:7 — Proporsi Compact & Peta Landscape Lega (~480px-510px di Desktop) */}
+        <div className="bg-emerald-950 text-white rounded-[28px] sm:rounded-[36px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:min-h-[490px] shadow-xl shadow-emerald-950/10">
 
-              {/* Detail Alamat, Patokan, dan Jam Operasional */}
-              <div className="space-y-5 text-neutral-200 mt-8">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-neutral-300 font-medium mb-1">
-                    Lapak &amp; Alamat Lengkap
-                  </p>
-                  <p className="text-base sm:text-lg text-white font-semibold leading-snug">
-                    {lapakInfo.namaUsaha}
-                  </p>
-                  <p className="text-sm sm:text-base text-neutral-200 leading-relaxed mt-0.5">
-                    {lapakInfo.alamatLengkap}
-                  </p>
+          {/* Panel Kiri (5 Kolom): Hierarki Informasi Ringkas & Single Dominant CTA */}
+          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6">
+            <div className="space-y-5">
+              {/* Header Panel */}
+              <div>
+                <span className="text-neutral-300 font-semibold uppercase tracking-widest text-xs mb-1.5 block">
+                  Lokasi &amp; Pemesanan
+                </span>
+                <AnimatedHeading
+                  as="h2"
+                  text="Kunjungi Langsung Lapak Kami"
+                  className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight"
+                />
+              </div>
+
+              {/* Blok Alamat, Patokan & Utilitas Terpadu */}
+              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+                <div className="flex items-start gap-2.5">
+                  <MapPin
+                    className="w-4 h-4 text-neutral-300 shrink-0 mt-0.5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm sm:text-[15px] text-white font-medium leading-snug">
+                      {ALAMAT_RINGKAS}
+                    </p>
+                    <p className="text-xs text-neutral-300 mt-1 leading-normal">
+                      Patokan: <span className="text-neutral-200 font-medium">{lapakInfo.patokanLokasi}</span>
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-neutral-300 font-medium mb-1">
-                    Petunjuk Arah &amp; Patokan
-                  </p>
-                  <p className="text-sm sm:text-base text-neutral-200 leading-relaxed">
-                    {lapakInfo.patokanLokasi}
-                  </p>
-                </div>
+                {/* Inline Subtle Actions (Tidak Bersaing dengan CTA Utama) */}
+                <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSalinAlamat}
+                    className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-200 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {sudahSalin ? (
+                      <Check className="w-3.5 h-3.5 text-white shrink-0" strokeWidth={2} aria-hidden="true" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5 text-neutral-300 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    )}
+                    <span>{sudahSalin ? 'Alamat Tersalin' : 'Salin Alamat'}</span>
+                  </button>
 
-                {/* 2 Tombol Utilitas Praktis untuk Supir & Pembeli (Area Sentuh >= 44px) */}
-                <div className="flex flex-wrap gap-3 pt-1">
+                  <span className="text-white/15 select-none" aria-hidden="true">
+                    |
+                  </span>
+
                   <a
                     href={lapakInfo.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 border border-white/35 transition-colors shadow-xs"
+                    className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-200 hover:text-white hover:bg-white/[0.08] transition-colors touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    Buka di Google Maps
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-300 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Buka Google Maps</span>
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={handleSalinAlamat}
-                    className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 border border-white/35 transition-colors cursor-pointer shadow-xs"
-                  >
-                    {sudahSalin ? 'Alamat Tersalin' : 'Salin Alamat'}
-                  </button>
+                  <span role="status" aria-live="polite" className="sr-only">
+                    {sudahSalin ? 'Alamat Tersalin' : ''}
+                  </span>
                 </div>
+              </div>
 
-                <div className="pt-2">
+              {/* Metadata 2 Kolom Sejajar (Jam Operasional & Kontak Langsung) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
                   <p className="text-xs uppercase tracking-wider text-neutral-300 font-medium mb-1">
                     Jam Operasional
                   </p>
-                  <p className="inline-flex items-center gap-2.5 text-base sm:text-lg text-white font-semibold leading-relaxed">
-                    <span className="w-2 h-2 rounded-full bg-[#00AA13] shrink-0" aria-hidden="true" />
-                    <span>{lapakInfo.jamOperasional}</span>
+                  <p className="text-sm font-semibold text-white leading-snug">
+                    24 Jam Nonstop
+                  </p>
+                  <p className="text-xs text-neutral-300 mt-0.5 leading-snug">
+                    Buka setiap hari
                   </p>
                 </div>
 
-                {/* Teks Nomor WhatsApp Langsung (Angka Tajam & Rapi dengan tabular-nums) */}
-                <div className="pt-2">
+                <div className="sm:border-l sm:border-white/10 sm:pl-4">
                   <p className="text-xs uppercase tracking-wider text-neutral-300 font-medium mb-1">
-                    Nomor WhatsApp Langsung
+                    Kontak Langsung
                   </p>
-                  <p className="text-lg sm:text-xl font-bold text-white tracking-wide tabular-nums">
-                    {lapakInfo.nomorTampil}{' '}
-                    <span className="text-sm font-normal text-neutral-300">
-                      ({lapakInfo.namaPemilik})
-                    </span>
+                  <p className="text-sm font-semibold text-white leading-snug tabular-nums">
+                    {lapakInfo.nomorTampil}
+                  </p>
+                  <p className="text-xs text-neutral-300 mt-0.5 leading-snug">
+                    {lapakInfo.namaPemilik}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Tombol CTA WhatsApp Tanpa Ikon */}
-            <div className="mt-10 pt-2">
-              <motion.a
+            {/* Single Dominant Primary CTA (WCAG AA #15803D -> #166534) */}
+            <div>
+              <a
                 href={getWaLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={
-                  shouldReduceMotion
-                    ? undefined
-                    : {
-                        y: -2,
-                        scale: 1.01,
-                        transition: { type: 'spring', stiffness: 450, damping: 32 },
-                      }
-                }
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#00AA13] hover:bg-[#009210] text-white font-bold px-7 py-3.5 transition-colors shadow-sm text-center"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#15803D] hover:bg-[#166534] active:scale-[0.99] text-white text-sm sm:text-base font-bold px-6 py-3 transition-[background-color,transform] duration-150 shadow-sm text-center touch-manipulation cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Chat WhatsApp
-              </motion.a>
+                <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>Chat WhatsApp Sekarang</span>
+              </a>
             </div>
           </div>
 
-          {/* Kolom Kanan: 5 Kolom (Google Maps Embed) */}
-          <div className="lg:col-span-5 w-full h-80 lg:h-full min-h-[340px] bg-neutral-800">
+          {/* Panel Kanan (7 Kolom): Google Maps Landscape & Guard Anti-Scroll-Trap Mobile/Tablet */}
+          <div
+            ref={petaContainerRef}
+            className="relative lg:col-span-7 w-full h-[280px] sm:h-[340px] lg:h-auto lg:min-h-[490px] bg-neutral-900"
+          >
             <iframe
               src={lapakInfo.mapsEmbedUrl}
-              className="w-full h-full min-h-[340px] border-0"
+              className={`w-full h-full border-0 ${
+                petaAktifMobile ? 'pointer-events-auto' : 'pointer-events-none lg:pointer-events-auto'
+              }`}
               title="Peta Lokasi Lapak Grosir Semangka Tresnojoyo (PV39+J7 Kp. Tengah, Pasar Induk Kramat Jati)"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+
+            {/* Guard Tap-to-Interact khusus Mobile & Tablet (< lg) agar bebas Scroll Trap */}
+            {!petaAktifMobile ? (
+              <div className="lg:hidden absolute inset-0 flex items-end justify-center p-4 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none">
+                <button
+                  type="button"
+                  onClick={() => setPetaAktifMobile(true)}
+                  className="pointer-events-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-emerald-950/90 hover:bg-emerald-950 text-white text-xs font-semibold px-4 py-2 border border-white/20 shadow-md backdrop-blur-sm transition-colors cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Move className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Ketuk untuk geser peta</span>
+                </button>
+              </div>
+            ) : (
+              <div className="lg:hidden absolute bottom-3 right-3 z-10">
+                <button
+                  type="button"
+                  onClick={() => setPetaAktifMobile(false)}
+                  className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-950/90 hover:bg-emerald-950 text-white text-xs font-semibold px-3.5 py-2 border border-white/20 shadow-md backdrop-blur-sm transition-colors cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Lock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Kunci peta</span>
+                </button>
+              </div>
+            )}
           </div>
 
         </div>
