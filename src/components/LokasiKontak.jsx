@@ -64,7 +64,7 @@ export default function LokasiKontak() {
   }
 
   return (
-    <section id="lokasi" className="scroll-mt-24 bg-white py-14 sm:py-16 md:py-20">
+    <section className="bg-white py-14 sm:py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Asymmetric Grid 5:7 — Proporsi Compact & Peta Landscape Lega (~480px-510px di Desktop) */}

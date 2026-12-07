@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { lapakInfo } from '../data/lapakData'
 
 const navItems = [
@@ -52,7 +51,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const mobileMenuRef = useRef(null)
-  const shouldReduceMotion = useReducedMotion()
 
   // Tutup dropdown saat klik/tap di luar area menu atau menekan Escape
   useEffect(() => {
@@ -136,22 +134,19 @@ export default function Navbar() {
           {navItems.map((item) => {
             const isActive = activeSection === item.href
             return (
-              <motion.a
+              <a
                 key={item.href}
                 href={item.href}
                 data-text={item.label}
                 onClick={() => handleLinkClick(item.href)}
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className={`inline-flex flex-col items-center justify-center text-sm tracking-wide transition-[color,font-weight] duration-200 ease-out after:content-[attr(data-text)] after:font-bold after:h-0 after:invisible after:overflow-hidden after:select-none after:pointer-events-none ${
+                className={`inline-flex flex-col items-center justify-center text-sm tracking-wide transition-[color,font-weight,transform] duration-200 ease-out motion-safe:hover:scale-105 motion-safe:active:scale-95 after:content-[attr(data-text)] after:font-bold after:h-0 after:invisible after:overflow-hidden after:select-none after:pointer-events-none ${
                   isActive
                     ? 'font-bold text-white'
                     : 'font-medium text-white/80 hover:text-white hover:font-bold'
                 }`}
               >
                 {item.label}
-              </motion.a>
+              </a>
             )
           })}
         </nav>
@@ -161,60 +156,52 @@ export default function Navbar() {
 
         {/* Kanan Mobile (< md): Tombol Ikon Semangka & Dropdown Menu Kaca Transparan */}
         <div ref={mobileMenuRef} className="relative md:hidden pointer-events-auto">
-          <motion.button
+          <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={isOpen}
             aria-controls="mobile-nav-menu"
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.08, rotate: -6 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-            animate={shouldReduceMotion ? undefined : { rotate: isOpen ? 12 : 0 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#122B1E]/75 backdrop-blur-md border border-white/20 p-2.5 shadow-lg shadow-black/15 cursor-pointer"
+            className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#122B1E]/75 backdrop-blur-md border border-white/20 p-2.5 shadow-lg shadow-black/15 cursor-pointer transition-transform duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-90 ${
+              isOpen ? 'motion-safe:rotate-12' : 'motion-safe:hover:-rotate-6'
+            }`}
           >
             <WatermelonIcon />
-          </motion.button>
+          </button>
 
-          <AnimatePresence>
-            {isOpen && (
-              <motion.nav
-                id="mobile-nav-menu"
-                aria-label="Navigasi seluler"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: -10, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.95 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute right-0 top-full mt-2.5 w-52 bg-[#122B1E]/90 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-2 flex flex-col gap-1 origin-top-right"
-              >
-                {navItems.map((item) => {
-                  const isActive = activeSection === item.href
-                  return (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => handleLinkClick(item.href)}
-                      className={`min-h-[44px] w-full px-4 py-2.5 rounded-xl flex items-center justify-between text-sm transition-[color,background-color,font-weight] duration-150 hover:bg-white/10 hover:text-white hover:font-bold ${
+          {isOpen && (
+            <nav
+              id="mobile-nav-menu"
+              aria-label="Navigasi seluler"
+              className="dropdown-menu-enter absolute right-0 top-full mt-2.5 w-52 bg-[#122B1E]/90 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-2 flex flex-col gap-1 origin-top-right"
+            >
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => handleLinkClick(item.href)}
+                    className={`min-h-[44px] w-full px-4 py-2.5 rounded-xl flex items-center justify-between text-sm transition-[color,background-color,font-weight] duration-150 hover:bg-white/10 hover:text-white hover:font-bold ${
+                      isActive
+                        ? 'bg-white/10 text-white font-bold'
+                        : 'text-white/85 font-medium'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`w-2 h-2 rounded-full transition-opacity ${
                         isActive
-                          ? 'bg-white/10 text-white font-bold'
-                          : 'text-white/85 font-medium'
+                          ? 'bg-[#15803D] opacity-100'
+                          : 'bg-white/40 opacity-0'
                       }`}
-                    >
-                      <span>{item.label}</span>
-                      <span
-                        aria-hidden="true"
-                        className={`w-2 h-2 rounded-full transition-opacity ${
-                          isActive
-                            ? 'bg-[#15803D] opacity-100'
-                            : 'bg-white/40 opacity-0'
-                        }`}
-                      />
-                    </a>
-                  )
-                })}
-              </motion.nav>
-            )}
-          </AnimatePresence>
+                    />
+                  </a>
+                )
+              })}
+            </nav>
+          )}
         </div>
       </div>
     </header>

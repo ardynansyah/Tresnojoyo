@@ -1,82 +1,103 @@
-import { useEffect } from 'react'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { MotionConfig } from 'motion/react'
+import { Suspense, lazy, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Keunggulan from './components/Keunggulan'
 import Katalog from './components/Katalog'
-import Galeri from './components/Galeri'
-import LokasiKontak from './components/LokasiKontak'
 import Footer from './components/Footer'
 import StickyMobileBar from './components/StickyMobileBar'
 
-gsap.registerPlugin(ScrollTrigger)
+const Galeri = lazy(() => import('./components/Galeri'))
+const LokasiKontak = lazy(() => import('./components/LokasiKontak'))
+
+function GaleriFallback() {
+  return (
+    <section
+      aria-label="Memuat galeri foto dokumentasi lapak"
+      className="bg-[#F3F8F4] pt-16 md:pt-20 pb-14 md:pb-20 min-h-[560px] sm:min-h-[620px]"
+    />
+  )
+}
+
+function LokasiKontakFallback() {
+  return (
+    <section
+      aria-label="Memuat informasi lokasi dan peta lapak"
+      className="bg-white py-14 sm:py-16 md:py-20 min-h-[600px] lg:min-h-[650px]"
+    />
+  )
+}
 
 export default function App() {
+  // Smooth wheel scroll khusus perangkat pointer halus (desktop); tidak dimuat di mobile
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) {
+    const finePointerMotion = window.matchMedia(
+      '(pointer: fine) and (prefers-reduced-motion: no-preference)'
+    )
+    if (!finePointerMotion.matches) {
       return
     }
 
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-      anchors: { offset: 0 },
-    })
-
-    const onLenisScroll = () => {
-      ScrollTrigger.update()
-    }
-    lenis.on('scroll', onLenisScroll)
-
-    const onTick = (time) => {
-      lenis.raf(time * 1000)
-    }
-    gsap.ticker.add(onTick)
-    gsap.ticker.lagSmoothing(0)
-
     let cancelled = false
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) {
-          ScrollTrigger.refresh()
-        }
+    let rafId = 0
+    let lenisInstance = null
+
+    Promise.all([import('lenis'), import('lenis/dist/lenis.css')]).then(([{ default: Lenis }]) => {
+      if (cancelled) return
+
+      const lenis = new Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        anchors: { offset: 0 },
       })
-    }
+      lenisInstance = lenis
+
+      const raf = (time) => {
+        if (cancelled) return
+        lenis.raf(time)
+        rafId = window.requestAnimationFrame(raf)
+      }
+      rafId = window.requestAnimationFrame(raf)
+    })
 
     return () => {
       cancelled = true
-      gsap.ticker.remove(onTick)
-      lenis.off('scroll', onLenisScroll)
-      lenis.destroy()
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+      lenisInstance?.destroy()
     }
   }, [])
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F3F8F4] text-neutral-950 font-sans selection:bg-[#E11D48] selection:text-white overflow-x-clip">
-        {/* Pinned Navbar di top-level */}
-        <Navbar />
+    <div className="min-h-screen bg-[#F3F8F4] text-neutral-950 font-sans selection:bg-[#E11D48] selection:text-white overflow-x-clip">
+      {/* Pinned Navbar di top-level */}
+      <Navbar />
 
-        {/* Konten Utama */}
-        <main className="relative">
-          <Hero />
-          <Keunggulan />
-          <Katalog />
-          <Galeri />
-          <LokasiKontak />
-        </main>
+      {/* Konten Utama */}
+      <main className="relative">
+        <Hero />
+        <Keunggulan />
+        <Katalog />
 
-        {/* Footer Minimalis Bersih */}
-        <Footer />
+        {/* Section bawah lipatan dimuat terpisah (code-split) dengan anchor permanen */}
+        <div id="galeri" className="scroll-mt-20">
+          <Suspense fallback={<GaleriFallback />}>
+            <Galeri />
+          </Suspense>
+        </div>
 
-        {/* Sticky Mobile Bar khusus layar HP */}
-        <StickyMobileBar />
-      </div>
-    </MotionConfig>
+        <div id="lokasi" className="scroll-mt-24">
+          <Suspense fallback={<LokasiKontakFallback />}>
+            <LokasiKontak />
+          </Suspense>
+        </div>
+      </main>
+
+      {/* Footer Minimalis Bersih */}
+      <Footer />
+
+      {/* Sticky Mobile Bar khusus layar HP */}
+      <StickyMobileBar />
+    </div>
   )
 }

@@ -73,8 +73,15 @@
       }
     </script>
 
-    <!-- Preload Gambar LCP Hero -->
-    <link rel="preload" as="image" href="/images/hero-bg.webp" fetchpriority="high" />
+    <!-- Preload Gambar LCP Hero (Responsif Mobile 800w / Desktop 1600w) -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-bg.webp"
+      imagesrcset="/images/hero-bg-mobile.webp 800w, /images/hero-bg.webp 1600w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
 
     <!-- Google Fonts Preconnect & Non-Blocking Stylesheets: Figtree + Golos Text -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

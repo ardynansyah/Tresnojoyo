@@ -148,7 +148,7 @@ export default function Galeri() {
   )
 
   return (
-    <section id="galeri" className="scroll-mt-20 bg-[#F3F8F4] pt-16 md:pt-20 pb-14 md:pb-20 overflow-hidden">
+    <section className="bg-[#F3F8F4] pt-16 md:pt-20 pb-14 md:pb-20 overflow-hidden">
       {/* Header Section & Kontrol Navigasi Sebelumnya / Berikutnya */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 md:mb-10">

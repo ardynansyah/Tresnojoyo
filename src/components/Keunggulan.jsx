@@ -1,9 +1,5 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef, useState } from 'react'
 import { daftarPilar } from '../data/lapakData'
-
-gsap.registerPlugin(ScrollTrigger)
 
 function OutlineIcon({ children }) {
   return (
@@ -60,40 +56,39 @@ const ICON_BY_PILAR = {
 
 export default function Keunggulan() {
   const gridRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
     const gridEl = gridRef.current
     if (!gridEl) return
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       return
     }
 
-    const ctx = gsap.context(() => {
-      const items = gridEl.querySelectorAll('.keunggulan-item')
-      if (!items.length) return
+    // Jika sudah masuk viewport saat mount (layar tinggi/mobile), biarkan langsung terlihat tanpa kedipan
+    const rect = gridEl.getBoundingClientRect()
+    if (rect.top < window.innerHeight * 0.95) {
+      return
+    }
 
-      gsap.fromTo(
-        items,
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,willChange',
-          scrollTrigger: {
-            trigger: gridEl,
-            start: 'top 85%',
-            once: true,
-          },
+    setIsVisible(false)
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
         }
-      )
-    }, gridRef)
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.01 }
+    )
 
-    return () => ctx.revert()
+    observer.observe(gridEl)
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -111,10 +106,16 @@ export default function Keunggulan() {
           ref={gridRef}
           className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-emerald-950/10"
         >
-          {daftarPilar.map((pilar) => (
+          {daftarPilar.map((pilar, index) => (
             <div
               key={pilar.id}
-              className="keunggulan-item py-6 md:py-0 md:px-8 first:pt-0 md:first:pl-0 last:pb-0 md:last:pr-0 text-left will-change-transform"
+              style={{
+                transitionDelay: `${index * 120}ms`,
+                transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className={`py-6 md:py-0 md:px-8 first:pt-0 md:first:pl-0 last:pb-0 md:last:pr-0 text-left transition-[transform,opacity] duration-600 motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100 ${
+                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+              }`}
             >
               {ICON_BY_PILAR[pilar.id]}
 
