@@ -38,6 +38,8 @@ export default function Katalog() {
                 <img
                   src={varian.gambar}
                   alt={varian.nama}
+                  width={varian.width}
+                  height={varian.height}
                   className={`w-full h-full object-cover object-[50%_82%] transition-transform duration-500 will-change-transform ${
                     shouldReduceMotion ? '' : 'group-hover:scale-[1.03]'
                   }`}

@@ -23,8 +23,10 @@ export const lapakInfo = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=-6.295707003470456,106.86825992488934",
 
-  // Gambar ilustrasi semangka beresolusi tinggi untuk background hero & navbar.
-  heroImage: "/images/hero-bg.jpeg"
+  // Gambar ilustrasi semangka beresolusi optimal (WebP) untuk background hero.
+  heroImage: "/images/hero-bg.webp",
+  heroImageWidth: 1600,
+  heroImageHeight: 893,
 };
 
 export const varianSemangka = [
@@ -38,7 +40,9 @@ export const varianSemangka = [
       "Katering & Hotel",
       "Warung Jus & Buah Potong"
     ],
-    gambar: "/images/semangka-merah-non-biji.jpg"
+    gambar: "/images/semangka-merah-non-biji.webp",
+    width: 334,
+    height: 756,
   },
   {
     id: "kuning-non-biji",
@@ -50,7 +54,9 @@ export const varianSemangka = [
       "Katering & Paket Buah",
       "Toko Buah & Kafe"
     ],
-    gambar: "/images/semangka-kuning-non-biji.jpg"
+    gambar: "/images/semangka-kuning-non-biji.webp",
+    width: 334,
+    height: 756,
   },
   {
     id: "baby-black-inul",
@@ -62,7 +68,9 @@ export const varianSemangka = [
       "Pedagang Buah Keliling",
       "Rumah Makan & Warung Jus"
     ],
-    gambar: "/images/semangka-baby-black-inul.jpg"
+    gambar: "/images/semangka-baby-black-inul.webp",
+    width: 334,
+    height: 756,
   }
 ];
 
@@ -90,7 +98,9 @@ export const daftarPilar = [
 export const fotoGaleri = [
   {
     id: "galeri-suasana-lapak",
-    src: "/images/galeri-suasana-lapak.jpg",
+    src: "/images/galeri-suasana-lapak.webp",
+    width: 900,
+    height: 554,
     alt: "Suasana luas Lapak Tresnojoyo dengan dua gunungan stok semangka dan timbangan hijau bertanda TJ",
     objectPosition: "object-[50%_55%]",
     caption:
@@ -98,7 +108,9 @@ export const fotoGaleri = [
   },
   {
     id: "galeri-papan-lapak",
-    src: "/images/galeri-papan-lapak.jpg",
+    src: "/images/galeri-papan-lapak.webp",
+    width: 900,
+    height: 473,
     alt: "Papan kayu resmi UD. Tresno Joyo Agen Buah Semangka di Pasar Induk Kramat Jati",
     objectPosition: "object-[47%_50%]",
     caption:
@@ -106,7 +118,9 @@ export const fotoGaleri = [
   },
   {
     id: "galeri-cek-coak-merah",
-    src: "/images/galeri-cek-coak-merah.jpg",
+    src: "/images/galeri-cek-coak-merah.webp",
+    width: 725,
+    height: 1024,
     alt: "Uji petik dan cek coak semangka segar berdaging merah pekat langsung di tumpukan lapak",
     objectPosition: "object-center",
     caption:
@@ -114,7 +128,9 @@ export const fotoGaleri = [
   },
   {
     id: "galeri-gunungan-stok",
-    src: "/images/galeri-gunungan-stok.jpg",
+    src: "/images/galeri-gunungan-stok.webp",
+    width: 690,
+    height: 840,
     alt: "Gunungan tumpukan stok semangka segar siap angkut dengan contoh belahan merah di puncak",
     objectPosition: "object-[50%_14%]",
     caption:
@@ -122,7 +138,9 @@ export const fotoGaleri = [
   },
   {
     id: "galeri-bongkar-truk",
-    src: "/images/dokumentasi-bongkar-truk.jpg",
+    src: "/images/dokumentasi-bongkar-truk.webp",
+    width: 768,
+    height: 1024,
     alt: "Aktivitas bongkar muat pasokan semangka langsung dari armada truk ke keranjang di Lapak Tresnojoyo Pasar Induk Kramat Jati",
     objectPosition: "object-[50%_40%]",
     caption:
@@ -130,7 +148,9 @@ export const fotoGaleri = [
   },
   {
     id: "galeri-sortir-stok",
-    src: "/images/dokumentasi-sortir-stok.jpg",
+    src: "/images/dokumentasi-sortir-stok.webp",
+    width: 768,
+    height: 1024,
     alt: "Tumpukan stok semangka segar dan proses sortir langsung di Lapak Tresnojoyo",
     objectPosition: "object-[50%_35%]",
     caption:

@@ -97,8 +97,15 @@ export default function Keunggulan() {
   }, [])
 
   return (
-    <section className="bg-[#F3F8F4] rounded-t-[40px] sm:rounded-t-[64px] -mt-16 sm:-mt-24 relative z-10 pt-14 sm:pt-20 pb-16 sm:pb-24">
+    <section
+      aria-labelledby="keunggulan-heading"
+      className="bg-[#F3F8F4] rounded-t-[40px] sm:rounded-t-[64px] -mt-16 sm:-mt-24 relative z-10 pt-14 sm:pt-20 pb-16 sm:pb-24"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="keunggulan-heading" className="sr-only">
+          Keunggulan Lapak Tresnojoyo
+        </h2>
+
         {/* Strip Fakta Horizontal 3 Kolom Rata Kiri dengan Ikon Outline & Garis Pembatas Tipis */}
         <div
           ref={gridRef}

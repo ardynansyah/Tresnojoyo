@@ -229,6 +229,8 @@ export default function Galeri() {
                     <img
                       src={foto.src}
                       alt={foto.alt || foto.caption}
+                      width={foto.width}
+                      height={foto.height}
                       className={`w-full h-full object-cover ${foto.objectPosition || 'object-center'}`}
                       loading="lazy"
                       decoding="async"

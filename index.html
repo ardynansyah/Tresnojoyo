@@ -27,7 +27,7 @@
       property="og:description"
       content="Lapak Tresnojoyo di Pasar Induk Kramat Jati, Los D. 194, Jl. Raya Bogor No.KM. 20, Jakarta Timur 13540 (Plus Code: PV39+J7 Kp. Tengah, dekat Parkiran Bulldozer / Dozer). Buka 24 Jam Nonstop melayani grosir &amp; eceran Semangka Merah Non-Biji, Kuning Non-Biji, dan Baby Black / Inul."
     />
-    <meta property="og:image" content="/images/hero-bg.jpeg" />
+    <meta property="og:image" content="/images/hero-bg.webp" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content="Lapak Tresnojoyo" />
 
@@ -38,7 +38,7 @@
       name="twitter:description"
       content="Grosir &amp; Eceran Buah Semangka di Pasar Induk Kramat Jati, Los D. 194, Jl. Raya Bogor No.KM. 20, Jakarta Timur 13540 (Plus Code: PV39+J7 Kp. Tengah). Buka 24 Jam Nonstop setiap hari."
     />
-    <meta name="twitter:image" content="/images/hero-bg.jpeg" />
+    <meta name="twitter:image" content="/images/hero-bg.webp" />
 
     <!-- Geo Tags (Lokal Kramat Jati, Jakarta Timur) -->
     <meta name="geo.region" content="ID-JK" />
@@ -73,10 +73,24 @@
       }
     </script>
 
-    <!-- Google Fonts Preconnect & Stylesheets: Figtree + Golos Text -->
+    <!-- Preload Gambar LCP Hero -->
+    <link rel="preload" as="image" href="/images/hero-bg.webp" fetchpriority="high" />
+
+    <!-- Google Fonts Preconnect & Non-Blocking Stylesheets: Figtree + Golos Text -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap"
+      />
+    </noscript>
   </head>
   <body class="bg-emerald-950 text-neutral-950 font-sans antialiased">
     <div id="root"></div>

@@ -1,13 +1,70 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion, useReducedMotion } from 'motion/react'
-import { getWaLink } from '../data/lapakData'
+import { lapakInfo, getWaLink } from '../data/lapakData'
 import AnimatedHeading from './AnimatedHeading'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion()
+  const heroSectionRef = useRef(null)
+  const heroBgRef = useRef(null)
+
+  useEffect(() => {
+    const wrapperEl = heroSectionRef.current
+    const bgEl = heroBgRef.current
+    if (!wrapperEl || !bgEl) return
+
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        bgEl,
+        { yPercent: 0 },
+        {
+          yPercent: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wrapperEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      )
+    })
+
+    return () => mm.revert()
+  }, [])
 
   return (
-    <section id="hero" className="text-white pt-24 md:pt-28 pb-36 sm:pb-44 relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section
+      id="hero"
+      ref={heroSectionRef}
+      className="relative bg-[#1B4332] overflow-hidden text-white pt-24 md:pt-28 pb-36 sm:pb-44"
+    >
+      {/* Layer background <img> standar untuk LCP discovery cepat & parallax halus */}
+      <img
+        ref={heroBgRef}
+        src={lapakInfo.heroImage}
+        alt=""
+        aria-hidden="true"
+        width={lapakInfo.heroImageWidth}
+        height={lapakInfo.heroImageHeight}
+        fetchPriority="high"
+        loading="eager"
+        decoding="sync"
+        className="absolute -top-[10%] left-0 w-full h-[120%] object-cover object-center scale-110 will-change-transform pointer-events-none select-none"
+      />
+
+      {/* Overlay tipis: menjaga ketajaman ilustrasi kiri-kanan sekaligus kontras teks Hero */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#102A1E]/65 via-[#102A1E]/10 to-[#102A1E]/35 pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
         {/* Headline Utama (Word-by-word reveal GSAP saat mount) */}
         <AnimatedHeading
