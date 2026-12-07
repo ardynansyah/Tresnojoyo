@@ -1,202 +1,155 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'motion/react'
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { fotoGaleri } from '../data/lapakData'
 import AnimatedHeading from './AnimatedHeading'
 
-// Fokus awal pada kartu ke-2 (index 1) agar saat pertama dimuat langsung berada di tengah
-// dengan kartu pengapit terlihat di sisi kiri dan kanan.
-const INITIAL_INDEX = 1
-
-function GaleriSlideCard({
-  foto,
-  index,
-  isActive,
-  centerOffset,
-  stepDistance,
-  scrollX,
-  shouldReduceMotion,
-  onSelect,
-  setCardRef,
-}) {
-  const safeStep = Math.max(stepDistance, 1)
-
-  const scale = useTransform(
-    scrollX,
-    [centerOffset - safeStep, centerOffset, centerOffset + safeStep],
-    shouldReduceMotion ? [1, 1, 1] : [0.86, 1, 0.86]
-  )
-
-  const opacity = useTransform(
-    scrollX,
-    [centerOffset - safeStep, centerOffset, centerOffset + safeStep],
-    shouldReduceMotion ? [1, 1, 1] : [0.65, 1, 0.65]
-  )
-
-  return (
-    <div
-      ref={(el) => setCardRef(index, el)}
-      className="snap-center shrink-0 w-[280px] sm:w-[420px] lg:w-[520px]"
-    >
-      <motion.figure
-        style={{ scale, opacity }}
-        onClick={() => {
-          if (!isActive) {
-            onSelect(index)
-          }
-        }}
-        className={`origin-center flex flex-col select-none ${
-          isActive ? 'cursor-default' : 'cursor-pointer'
-        }`}
-      >
-        <div className="aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white border border-emerald-950/10 shadow-md shadow-emerald-950/5">
-          <img
-            src={foto.src}
-            alt={foto.alt || foto.caption}
-            className={`w-full h-full object-cover ${foto.objectPosition || 'object-center'}`}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
-        </div>
-
-        <figcaption className="mt-3 px-1 text-center text-xs sm:text-sm font-medium text-neutral-800 leading-relaxed">
-          {foto.caption}
-        </figcaption>
-      </motion.figure>
-    </div>
-  )
+const EMBLA_OPTIONS = {
+  loop: true,
+  align: 'center',
+  skipSnaps: true,
+  duration: 28,
 }
 
+const WHEEL_GESTURES_OPTIONS = {
+  forceWheelAxis: 'x',
+}
+
+const MIN_SCALE = 0.88
+const MIN_OPACITY = 0.55
+
 export default function Galeri() {
-  const shouldReduceMotion = useReducedMotion()
-  const trackRef = useRef(null)
-  const cardRefs = useRef([])
-  const hasInitializedScrollRef = useRef(false)
+  const [emblaRef, emblaApi] = useEmblaCarousel(EMBLA_OPTIONS, [
+    WheelGesturesPlugin(WHEEL_GESTURES_OPTIONS),
+  ])
+  const tweenNodesRef = useRef([])
 
-  // Susun urutan agar kartu ke-2 (fokus awal tengah) menampilkan foto utama operasional suasana lapak,
-  // diapit papan identitas resmi di kiri dan aktivitas bongkar muat truk di kanan.
-  const daftarFoto = useMemo(() => {
-    if (fotoGaleri.length < 2) return fotoGaleri
-    const [fotoSuasana, fotoPapan, ...lainnya] = fotoGaleri
-    const fotoBongkar = lainnya.find((item) => item.id === 'galeri-bongkar-truk')
-    const sisaFoto = lainnya.filter((item) => item.id !== 'galeri-bongkar-truk')
-    return [fotoPapan, fotoSuasana, ...(fotoBongkar ? [fotoBongkar] : []), ...sisaFoto]
-  }, [])
-
-  const initialSafeIndex = Math.min(INITIAL_INDEX, Math.max(daftarFoto.length - 1, 0))
-  const [activeIndex, setActiveIndex] = useState(initialSafeIndex)
-  const activeIndexRef = useRef(initialSafeIndex)
-
-  // Menyimpan titik scroll tengah tiap kartu & jarak antar-kartu untuk interpolasi useTransform
-  const [layoutMetrics, setLayoutMetrics] = useState(() => ({
-    centers: daftarFoto.map((_, i) => i * 536),
-    step: 536,
-  }))
-
-  const { scrollX } = useScroll({ container: trackRef })
-
-  const setCardRef = useCallback((index, el) => {
-    cardRefs.current[index] = el
-  }, [])
-
-  const measureTrack = useCallback(() => {
-    const trackEl = trackRef.current
-    const cards = cardRefs.current.filter(Boolean)
-    if (!trackEl || !cards.length) return null
-
-    const containerHalf = trackEl.clientWidth / 2
-    const centers = cards.map(
-      (cardEl) => cardEl.offsetLeft + cardEl.offsetWidth / 2 - containerHalf
-    )
-    const step =
-      centers.length > 1
-        ? Math.abs(centers[1] - centers[0])
-        : cards[0].offsetWidth
-
-    setLayoutMetrics({ centers, step })
-    return { trackEl, centers, step }
-  }, [])
-
-  // Atur posisi scroll awal tepat di kartu ke-2 sebelum first paint tanpa menggeser scroll vertikal halaman
-  useLayoutEffect(() => {
-    const measured = measureTrack()
-    if (!measured || hasInitializedScrollRef.current) return
-
-    const { trackEl, centers } = measured
-    const targetLeft = centers[initialSafeIndex] ?? 0
-    trackEl.scrollLeft = targetLeft
-    hasInitializedScrollRef.current = true
-  }, [measureTrack, initialSafeIndex])
-
-  // Sinkronkan MotionValue scrollX setelah listener useScroll terpasang & pantau perubahan ukuran layar
-  useEffect(() => {
-    const trackEl = trackRef.current
-    if (!trackEl) return
-
-    trackEl.dispatchEvent(new Event('scroll'))
-
-    if (typeof ResizeObserver === 'undefined') return
-    const resizeObserver = new ResizeObserver(() => {
-      const measured = measureTrack()
-      if (measured) {
-        const currentCenter = measured.centers[activeIndexRef.current]
-        if (typeof currentCenter === 'number') {
-          measured.trackEl.scrollLeft = currentCenter
-          measured.trackEl.dispatchEvent(new Event('scroll'))
-        }
+  const subscribeSelectedSnap = useCallback(
+    (onStoreChange) => {
+      if (!emblaApi) return () => {}
+      emblaApi.on('select', onStoreChange).on('reInit', onStoreChange)
+      return () => {
+        emblaApi.off('select', onStoreChange).off('reInit', onStoreChange)
       }
-    })
-
-    resizeObserver.observe(trackEl)
-    return () => resizeObserver.disconnect()
-  }, [measureTrack])
-
-  // Perbarui indeks kartu aktif hanya saat melewati titik tengah antar-kartu (tanpa re-render berlebih)
-  useMotionValueEvent(scrollX, 'change', (latestScrollLeft) => {
-    const { centers } = layoutMetrics
-    if (!centers.length) return
-
-    let nearestIdx = 0
-    let minDistance = Infinity
-    for (let i = 0; i < centers.length; i += 1) {
-      const dist = Math.abs(latestScrollLeft - centers[i])
-      if (dist < minDistance) {
-        minDistance = dist
-        nearestIdx = i
-      }
-    }
-
-    if (nearestIdx !== activeIndexRef.current) {
-      activeIndexRef.current = nearestIdx
-      setActiveIndex(nearestIdx)
-    }
-  })
-
-  const scrollToCard = useCallback(
-    (targetIndex) => {
-      const clampedIndex = Math.max(0, Math.min(targetIndex, daftarFoto.length - 1))
-      const cardEl = cardRefs.current[clampedIndex]
-      if (!cardEl) return
-
-      cardEl.scrollIntoView({
-        behavior: shouldReduceMotion ? 'auto' : 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      })
     },
-    [daftarFoto.length, shouldReduceMotion]
+    [emblaApi]
+  )
+
+  const selectedIndex = useSyncExternalStore(
+    subscribeSelectedSnap,
+    () => (emblaApi ? emblaApi.selectedScrollSnap() : 0),
+    () => 0
+  )
+
+  const tweenScale = useCallback((api) => {
+    if (!api) return
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const engine = api.internalEngine()
+    const scrollProgress = api.scrollProgress()
+    const snapList = api.scrollSnapList()
+    const snapStep = snapList.length > 1 ? Math.abs(snapList[1] - snapList[0]) : 1
+
+    snapList.forEach((scrollSnap, snapIndex) => {
+      const slidesInSnap = engine.slideRegistry[snapIndex] ?? [snapIndex]
+
+      slidesInSnap.forEach((slideIndex) => {
+        const frameNode = tweenNodesRef.current[slideIndex]
+        if (!frameNode) return
+
+        if (prefersReduced) {
+          frameNode.style.transform = 'scale(1)'
+          frameNode.style.opacity = '1'
+          return
+        }
+
+        let diffToTarget = scrollSnap - scrollProgress
+
+        if (engine.options.loop) {
+          engine.slideLooper.loopPoints.forEach((loopItem) => {
+            const target = loopItem.target()
+
+            if (slideIndex === loopItem.index && target !== 0) {
+              const sign = Math.sign(target)
+
+              if (sign === -1) {
+                diffToTarget = scrollSnap - (1 + scrollProgress)
+              }
+              if (sign === 1) {
+                diffToTarget = scrollSnap + (1 - scrollProgress)
+              }
+            }
+          })
+        }
+
+        const normalizedDistance = Math.min(Math.abs(diffToTarget) / snapStep, 1)
+        const scale = 1 - normalizedDistance * (1 - MIN_SCALE)
+        const opacity = 1 - normalizedDistance * (1 - MIN_OPACITY)
+
+        frameNode.style.transform = `scale(${scale.toFixed(4)})`
+        frameNode.style.opacity = opacity.toFixed(4)
+      })
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!emblaApi) return
+
+    tweenScale(emblaApi)
+
+    emblaApi
+      .on('reInit', tweenScale)
+      .on('scroll', tweenScale)
+      .on('select', tweenScale)
+      .on('slideFocus', tweenScale)
+
+    return () => {
+      emblaApi
+        .off('reInit', tweenScale)
+        .off('scroll', tweenScale)
+        .off('select', tweenScale)
+        .off('slideFocus', tweenScale)
+    }
+  }, [emblaApi, tweenScale])
+
+  const handlePrev = useCallback(() => {
+    if (!emblaApi) return
+    emblaApi.scrollPrev()
+  }, [emblaApi])
+
+  const handleNext = useCallback(() => {
+    if (!emblaApi) return
+    emblaApi.scrollNext()
+  }, [emblaApi])
+
+  const handleSlideClick = useCallback(
+    (index) => {
+      if (!emblaApi) return
+      if (typeof emblaApi.clickAllowed === 'function' && !emblaApi.clickAllowed()) {
+        return
+      }
+      if (index !== emblaApi.selectedScrollSnap()) {
+        emblaApi.scrollTo(index)
+      }
+    },
+    [emblaApi]
+  )
+
+  const handleDotClick = useCallback(
+    (index) => {
+      if (!emblaApi) return
+      emblaApi.scrollTo(index)
+    },
+    [emblaApi]
   )
 
   return (
     <section id="galeri" className="scroll-mt-20 bg-[#F3F8F4] pt-16 md:pt-20 pb-14 md:pb-20 overflow-hidden">
-      {/* Header Section & Tombol Navigasi Panah Minimalis */}
+      {/* Header Section & Kontrol Navigasi Sebelumnya / Berikutnya */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 md:mb-10">
           <div className="max-w-2xl">
@@ -213,31 +166,29 @@ export default function Galeri() {
             </p>
           </div>
 
-          {/* Kontrol Navigasi Prev / Next Aksesibel */}
+          {/* Kontrol Navigasi Minimalis & Aksesibel */}
           <div className="flex items-center gap-2.5 shrink-0 self-start sm:self-end">
             <span
               className="text-xs font-semibold text-emerald-950/70 tabular-nums mr-1 select-none"
               aria-live="polite"
             >
-              {activeIndex + 1} / {daftarFoto.length}
+              {selectedIndex + 1} / {fotoGaleri.length}
             </span>
 
             <button
               type="button"
-              onClick={() => scrollToCard(activeIndex - 1)}
-              disabled={activeIndex <= 0}
-              aria-label="Lihat foto dokumentasi sebelumnya"
-              className="min-h-[44px] min-w-[44px] w-11 h-11 rounded-full inline-flex items-center justify-center border border-emerald-950/15 bg-white text-emerald-950 hover:bg-emerald-950 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors duration-150 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-950"
+              onClick={handlePrev}
+              aria-label="Foto dokumentasi sebelumnya"
+              className="min-h-[44px] min-w-[44px] w-11 h-11 rounded-full inline-flex items-center justify-center border border-emerald-950/15 bg-white text-emerald-950 hover:bg-emerald-950 hover:text-white transition-colors duration-150 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-950"
             >
               <ChevronLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
 
             <button
               type="button"
-              onClick={() => scrollToCard(activeIndex + 1)}
-              disabled={activeIndex >= daftarFoto.length - 1}
-              aria-label="Lihat foto dokumentasi berikutnya"
-              className="min-h-[44px] min-w-[44px] w-11 h-11 rounded-full inline-flex items-center justify-center border border-emerald-950/15 bg-white text-emerald-950 hover:bg-emerald-950 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors duration-150 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-950"
+              onClick={handleNext}
+              aria-label="Foto dokumentasi berikutnya"
+              className="min-h-[44px] min-w-[44px] w-11 h-11 rounded-full inline-flex items-center justify-center border border-emerald-950/15 bg-white text-emerald-950 hover:bg-emerald-950 hover:text-white transition-colors duration-150 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-950"
             >
               <ChevronRight className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -245,34 +196,69 @@ export default function Galeri() {
         </div>
       </div>
 
-      {/* Track Horizontal Scroll Center-Focused dengan Padding Simetris */}
+      {/* Embla Viewport & Track (data-lenis-prevent-horizontal & touch-pan-y agar deltaX menggeser slide dan deltaY tetap menggulir halaman) */}
       <div
-        ref={trackRef}
+        ref={emblaRef}
+        data-lenis-prevent-horizontal
+        className="embla__viewport overflow-hidden overscroll-x-contain cursor-grab active:cursor-grabbing select-none"
         role="region"
+        aria-roledescription="carousel"
         aria-label="Galeri foto dokumentasi operasional Lapak Tresnojoyo"
-        tabIndex={0}
-        className="relative flex items-start gap-2 sm:gap-3 lg:gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar py-2 px-[calc(50%-140px)] sm:px-[calc(50%-210px)] lg:px-[calc(50%-260px)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-950/40"
       >
-        {daftarFoto.map((foto, index) => (
-          <GaleriSlideCard
-            key={foto.id}
-            foto={foto}
-            index={index}
-            isActive={index === activeIndex}
-            centerOffset={layoutMetrics.centers[index] ?? index * layoutMetrics.step}
-            stepDistance={layoutMetrics.step}
-            scrollX={scrollX}
-            shouldReduceMotion={shouldReduceMotion}
-            onSelect={scrollToCard}
-            setCardRef={setCardRef}
-          />
-        ))}
+        <div className="embla__container flex touch-pan-y pinch-zoom">
+          {fotoGaleri.map((foto, index) => {
+            const isSelected = index === selectedIndex
+            return (
+              <div
+                key={foto.id}
+                className="embla__slide flex-[0_0_80%] sm:flex-[0_0_440px] lg:flex-[0_0_560px] min-w-0 px-1.5 sm:px-2.5"
+              >
+                <figure
+                  onClick={() => handleSlideClick(index)}
+                  className={`flex flex-col select-none ${
+                    isSelected ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+                  }`}
+                >
+                  {/* Image Frame Wrapper: hanya frame gambar yang menerima scale & opacity 60fps tanpa CSS transition */}
+                  <div
+                    ref={(el) => {
+                      tweenNodesRef.current[index] = el
+                    }}
+                    className="aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white border border-emerald-950/10 shadow-md shadow-emerald-950/5 origin-center will-change-[transform,opacity]"
+                  >
+                    <img
+                      src={foto.src}
+                      alt={foto.alt || foto.caption}
+                      className={`w-full h-full object-cover ${foto.objectPosition || 'object-center'}`}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                    />
+                  </div>
+
+                  {/* Teks Caption Terpisah: hanya transisi opacity agar tipografi tetap tajam & rata */}
+                  <figcaption
+                    className={`mt-3 px-2 text-center text-xs sm:text-sm font-medium text-neutral-800 leading-relaxed transition-opacity duration-200 ${
+                      isSelected ? 'opacity-100' : 'opacity-60'
+                    }`}
+                  >
+                    {foto.caption}
+                  </figcaption>
+                </figure>
+              </div>
+            )
+          })}
+        </div>
       </div>
 
-      {/* Indikator Titik Minimalis untuk Orientasi & Pintasan Cepat */}
-      <div className="mt-5 flex items-center justify-center gap-1" role="tablist" aria-label="Pilih foto dokumentasi">
-        {daftarFoto.map((foto, index) => {
-          const isCurrent = index === activeIndex
+      {/* Indikator Posisi Slide Minimalis */}
+      <div
+        className="mt-5 flex items-center justify-center gap-1"
+        role="tablist"
+        aria-label="Pilih slide foto dokumentasi"
+      >
+        {fotoGaleri.map((foto, index) => {
+          const isCurrent = index === selectedIndex
           return (
             <button
               key={foto.id}
@@ -280,7 +266,7 @@ export default function Galeri() {
               role="tab"
               aria-selected={isCurrent}
               aria-label={`Tampilkan foto ${index + 1}`}
-              onClick={() => scrollToCard(index)}
+              onClick={() => handleDotClick(index)}
               className="min-h-[44px] min-w-[28px] px-1.5 inline-flex items-center justify-center cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-950 rounded-full"
             >
               <span
