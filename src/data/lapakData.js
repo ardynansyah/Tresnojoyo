@@ -23,6 +23,9 @@ export const lapakInfo = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=-6.295707003470456,106.86825992488934",
 
+  // Logo monogram resmi TJ.
+  logoImage: "/logo-tj.svg",
+
   // Gambar ilustrasi semangka beresolusi optimal (WebP responsif) untuk background hero.
   heroImage: "/images/hero-bg.webp",
   heroImageMobile: "/images/hero-bg-mobile.webp",

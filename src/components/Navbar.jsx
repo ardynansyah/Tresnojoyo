@@ -116,13 +116,16 @@ export default function Navbar() {
         <a
           href="#"
           onClick={() => handleLinkClick('')}
-          className="pointer-events-auto justify-self-start min-h-[44px] inline-flex items-center rounded-full bg-[#122B1E]/75 backdrop-blur-md border border-white/15 shadow-lg shadow-black/15 px-4 py-1.5 group shrink-0"
+          className="pointer-events-auto justify-self-start min-h-[44px] inline-flex items-center rounded-full bg-[#122B1E]/75 backdrop-blur-md border border-white/15 shadow-lg shadow-black/15 px-4 sm:px-5 py-1.5 group shrink-0"
         >
-          <span className="inline-flex items-baseline gap-1">
-            <span className="font-display text-base sm:text-xl md:text-2xl font-extrabold tracking-tight text-white">
+          <span className="inline-flex items-baseline gap-1 leading-none">
+            <span className="font-display text-base sm:text-xl md:text-2xl font-extrabold tracking-tight text-white leading-none">
               {lapakInfo.namaLapak.toUpperCase()}
             </span>
-            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E11D48] inline-block" />
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#D9383A] inline-block"
+            />
           </span>
         </a>
 

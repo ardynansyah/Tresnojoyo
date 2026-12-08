@@ -10,11 +10,26 @@ export default function Footer() {
           
           {/* Kolom Kiri: Brand & Ringkasan Alamat */}
           <div className="md:col-span-7 space-y-3">
-            <div className="flex items-baseline gap-1">
-              <span className="font-display font-extrabold text-white text-2xl tracking-tight">
-                {lapakInfo.namaLapak.toUpperCase()}
-              </span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E11D48] inline-block"></span>
+            <div className="flex items-center gap-3">
+              <img
+                src={lapakInfo.logoImage}
+                alt=""
+                aria-hidden="true"
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+                className="w-9 h-9 rounded-lg ring-1 ring-white/15 shrink-0 block"
+              />
+              <div className="flex items-baseline gap-1 leading-none">
+                <span className="font-display font-extrabold text-white text-2xl tracking-tight leading-none">
+                  {lapakInfo.namaLapak.toUpperCase()}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full bg-[#E11D48] inline-block"
+                />
+              </div>
             </div>
             <p className="text-sm font-medium text-neutral-200">
               {lapakInfo.namaUsaha}

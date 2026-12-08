@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo Monogram TJ. Lapak Tresnojoyo">
+  <!-- Latar Hijau Tua Lapak -->
+  <rect width="512" height="512" fill="#122B1E" />
+
+  <!-- Monogram Interlocking TJ. (proporsi presisi dari referensi, diskalakan 1.44x terpusat agar tajam hingga 16x16px) -->
+  <g transform="translate(256 256) scale(1.44) translate(-256 -256)">
+    <!-- Huruf T dengan potongan ruang negatif konsentris mengikuti lengkungan luar J -->
+    <path
+      d="M 128 154 H 284 V 192 H 225 V 266 H 204 V 287 A 81 81 0 0 0 225 341.42 V 358 H 187 V 192 H 128 Z"
+      fill="#FFFFFF"
+    />
+
+    <!-- Huruf J interlocking -->
+    <path
+      d="M 294 154 H 356 V 287 A 71 71 0 0 1 214 287 V 276 H 252 V 287 A 33 33 0 0 0 318 287 V 192 H 294 Z"
+      fill="#FFFFFF"
+    />
+
+    <!-- Titik Merah Semangka sejajar baseline -->
+    <circle cx="368" cy="342" r="16" fill="#D9383A" />
+  </g>
+</svg>
